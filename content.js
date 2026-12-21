@@ -183,7 +183,7 @@ function parseItemDataSimple(itemElement) {
 	}
 
 	var socketsLine = "";
-	var iconContainer = itemElement.querySelector(".newItemContainer.itemRendered .iconContainer .icon");
+	var iconContainer = itemElement.querySelector(".newItemContainer .iconContainer .icon");
 	if (iconContainer) {
 		var socketElements = iconContainer.querySelectorAll(".socket");
 		if (socketElements.length > 0) {
@@ -254,6 +254,7 @@ function parseItemDataSimple(itemElement) {
 	}
 
 	var suffixMap = {
+		"item-mod--forgemarked":  "forgemarked",
 		"item-mod--fractured":  "fractured",
 		"item-mod--crafted":    "crafted",
 		"item-mod--implicit":   "implicit",
