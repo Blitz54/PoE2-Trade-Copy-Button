@@ -177,9 +177,14 @@ function parseItemDataSimple(itemElement) {
 	}
 
 	var skillLines = [];
-	var skillEls = itemElement.querySelectorAll(".item-property.item-popup__property--skill");
+	var skillEls = itemElement.querySelectorAll(".item-popup__property--skill");
 	for (var i = 0; i < skillEls.length; i++) {
-		skillLines.push(skillEls[i].textContent.trim());
+		var parts = Array.from(skillEls[i].children)
+			.filter(function(el) { return el.tagName === "SPAN"; })
+			.map(function(el) { return el.textContent.trim(); })
+			.filter(Boolean);
+
+		skillLines.push(parts.join(" ").replace("Grants Skill ", "Grants Skill: "));
 	}
 
 	var socketsLine = "";
